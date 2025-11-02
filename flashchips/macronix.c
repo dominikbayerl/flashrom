@@ -2719,6 +2719,25 @@
 
 	{
 		.vendor		= "Macronix",
+		.name		= "MX35LF4G24AD",
+		.bustype	= BUS_SPI,
+		.manufacture_id = MACRONIX_ID,
+		.model_id	= MACRONIX_MX35LF4G24AD,
+		.total_size	= 512 * 1024 * 1024,
+		.page_size	= 4096,
+		.feature_bits	= FEATURE_WRSR_WREN | FEATURE_OTP | FEATURE_4BA,
+		.tested		= TEST_UNTESTED,
+		.probe		= PROBE_SPI_RDID,
+		.probe_timing	= TIMING_ZERO,
+		.printlock	= SPI_PRETTYPRINT_STATUS_REGISTER_BP3_SRWD, /* bit6 is quad enable */
+		.unlock		= SPI_DISABLE_BLOCKPROTECT_BP3_SRWD,
+		.write		= SPI_CHIP_WRITE256,
+		.read		= SPI_CHIP_READ, /* Fast read (0x0B) supported */
+		.voltage	= {2700, 3600},
+	},
+
+	{
+		.vendor		= "Macronix",
 		.name		= "MX66L51235F/MX25L51245G",
 		.bustype	= BUS_SPI,
 		.manufacture_id	= MACRONIX_ID,
